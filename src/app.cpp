@@ -361,7 +361,8 @@ void App::handleFrame(AudioFrame& f) {
         if (scale::connected() && scale::config().syncTimer) scale::timerStop();
         // Endgewicht: jetzt übernehmen und während des Nachtropfens nachführen
         if (timer_.lastStopRecorded() && !isnan(scale::weight())) {
-          timer_.setLatestWeight(scale::weight());
+          endWeight_.begin(scale::weight());
+          timer_.setLatestWeight(endWeight_.value());
           weightUntilMs_ = f.timestampMs + cfg::kWeightSettleMs;
           weightTares_ = scale::tareCount();
         }
@@ -381,7 +382,8 @@ void App::handleFrame(AudioFrame& f) {
         const float w = scale::weight();
         const bool tared = scale::tareCount() != weightTares_;
         if (!tared && static_cast<int32_t>(f.timestampMs - weightUntilMs_) < 0 && !isnan(w)) {
-          timer_.setLatestWeight(w);
+          if (!endWeight_.add(w)) weightUntilMs_ = 0;  // Tasse abgehoben
+          timer_.setLatestWeight(endWeight_.value());
         } else {
           weightUntilMs_ = 0;
         }

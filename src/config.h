@@ -173,6 +173,10 @@ constexpr float kQualBgStdWarnDb    = 4.0f;   ///< Hintergrund zu unruhig
 /// Nach dem Pumpenstopp wird das Gewicht noch so lange nachgeführt
 /// (Nachtropfen), bevor es in der Historie feststeht.
 constexpr uint32_t kWeightSettleMs = 4000;
+/// Fällt das Gewicht dabei um mehr als das, hebt jemand die Tasse ab: Der höchste Wert davor gilt.
+constexpr float kCupLiftG = 1.0f;
+/// Steigt es zwischen zwei Werten um mehr als das, drückt jemand darauf – so schnell tropft nichts nach.
+constexpr float kCupPushG = 3.0f;
 
 /// Dosier-Tara: Ab diesem Gewicht gilt ein ruhiger Wert als Kaffeemehl-Dosis ...
 constexpr float kMinDoseG = 3.0f;

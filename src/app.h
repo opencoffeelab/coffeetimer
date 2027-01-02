@@ -22,6 +22,7 @@
 
 #include "audio_features.h"
 #include "classifier.h"
+#include "end_weight.h"
 #include "filter_guide.h"
 #include "grind_timer.h"
 #include "late_dose.h"
@@ -334,6 +335,7 @@ class App {
   float clipPeak_ = 0.0f;
 
   // Waage
+  EndWeight endWeight_;          ///< Gewicht beim Nachtropfen, bis die Tasse abgehoben wird
   uint32_t weightUntilMs_ = 0;  ///< bis dahin Endgewicht nachführen (0 = aus)
   uint32_t weightTares_ = 0;    ///< Tara-Zähler beim Pumpenstopp (Tara beendet das Nachführen)
   void handleGrinder(const AudioFrame& f);  ///< Dosier-Tara und Dosis (unter Mutex)
